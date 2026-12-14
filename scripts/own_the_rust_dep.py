@@ -13,13 +13,22 @@
 # zero changes - so repointing swaps the source and nothing else. Verified with
 # `git diff v1.0.33..HEAD -- deeplink` on the fork, against a control that
 # proved the same command does report the changes we made elsewhere.
+#
+# Client v1.3.0 asks for upstream tag v1.3.1-rc.1. Our fork has never changed
+# the deeplink crate (v1.0.41-dm.3 and v1.1.0-dm.1 each equal upstream's
+# v1.0.41 and v1.1.0 under deeplink/), so the fork's branch
+# dm/deeplink-v1.3.1-rc.1 is upstream's tagged commit a46f5d35, unchanged.
 import io
 import os
 import sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else "client"
 fork = sys.argv[2] if len(sys.argv) > 2 else "https://github.com/PoriyaVali/TrustTunnel"
-tag = sys.argv[3] if len(sys.argv) > 3 else "v1.0.41-dm.3"
+# A 40-character commit pins the crate with `rev = "<sha>"`. The git proxy we
+# push through refuses tag pushes, so a mirror of upstream's tag goes in as a
+# branch, and the exact commit is a stricter pin than a tag anyway.
+tag = sys.argv[3] if len(sys.argv) > 3 else "a46f5d35646b18e00f131d16e2bc44f253be9273"
+key = "rev" if len(tag) == 40 and all(c in "0123456789abcdef" for c in tag) else "tag"
 
 UPSTREAM = "https://github.com/TrustTunnel/TrustTunnel"
 
@@ -60,7 +69,7 @@ for rel in cargo_files():
         if after:
             quote = after[0]
             end = after.index(quote, 1)
-            new = before + "tag = " + quote + tag + quote + after[end + 1 :]
+            new = before + key + " = " + quote + tag + quote + after[end + 1 :]
         lines[i] = new
         hits += 1
     if hits == 0:

@@ -22,7 +22,7 @@ on:
         default: android-arm64
       client_ref:
         description: 'Ref of PoriyaVali/TrustTunnelClient'
-        default: 'master'
+        default: 'dm/merge-v1.3.0'
       drop_dns_libs:
         description: 'Remove dns-libs. Owner decided to KEEP it: DNS handling matters too much in Iran to trade for size'
         type: boolean
@@ -46,10 +46,10 @@ on:
 # "Export the recipes" fails if the client asks for anything else, so bumping
 # the client without these is caught before it costs a build.
 env:
-  NLC_VERSION: '8.1.54'
-  NLC_COMMIT: 00b38bb2a4b206b677ad1f2b901ccb8bb0d60372
-  DNSLIBS_VERSION: '2.10.2-6-gc68d7dde'
-  DNSLIBS_COMMIT: c68d7dde992a147587b8ac200ae3b7d978c3e378
+  NLC_VERSION: '8.2.1'
+  NLC_COMMIT: 9d05accbe1f22764350fd5dcd6726244be0b2b96
+  DNSLIBS_VERSION: '2.11.0-alpha.2'
+  DNSLIBS_COMMIT: 58b8c047a651679906cf58c384450e0c5787a628
 
 jobs:
   probe:
